@@ -9,6 +9,7 @@ The project file tree. Files, directories, and their state.
 | <kbd>F3</kbd> | `treeview:focus` — move into the tree |
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd> | `treeview:focus` |
 | <kbd>↑</kbd> / <kbd>↓</kbd> | move |
+| <kbd>h</kbd> / <kbd>j</kbd> / <kbd>k</kbd> / <kbd>l</kbd> | collapse/parent / next / previous / expand/child |
 | <kbd>Enter</kbd> / <kbd>Enter</kbd> on the keypad | open the item under the cursor |
 | <kbd>←</kbd> | collapse, or jump to the parent |
 | <kbd>→</kbd> | expand, or jump into the first child |
@@ -51,10 +52,13 @@ thing in them is an ex-command. The arrows and <kbd>Enter</kbd> you use inside t
 rather than a plugin one: when the tree has focus, vim mode is not the thing
 handling your keystrokes, so the editor's keymap answers instead.
 
-That is also why <kbd>j</kbd> and <kbd>k</kbd> behave differently depending on
-where you are. In a document, vim mode claims them as motions. In the tree,
-vim mode is not looking, and the same stroke moves the selection. Nothing
-decides this at load time; it falls out of which handler is live.
+That is also why <kbd>h</kbd>, <kbd>j</kbd>, <kbd>k</kbd> and <kbd>l</kbd>
+behave differently depending on where you are. In a document, Vim mode claims
+them as editing motions. When the tree is focused, there is no active document
+for the Vim key reader, so the tree's own keymap receives the same strokes:
+<kbd>h</kbd>/<kbd>l</kbd> collapse or expand, and <kbd>j</kbd>/<kbd>k</kbd> move
+the tree cursor. The tree commands are guarded by focus, so they decline in a
+document, search panel or any other view.
 
 ## Config
 
