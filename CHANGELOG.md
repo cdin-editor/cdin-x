@@ -7,6 +7,12 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [Unreleased]
+
+### Added
+
+- Add Vim-style `h`/`j`/`k`/`l` navigation to the focused file tree through the optional `vim` ↔ `treeview` integration. The keys delegate to treeview's existing commands and are removed when either package unloads.
+
 ## [0.3.0] - 2026-11-10
 
 ### Breaking changes
