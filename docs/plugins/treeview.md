@@ -38,23 +38,18 @@ top of `init.lua` says eighteen.
 
 ## In vim mode
 
-With `vim` installed:
+With both `vim` and `treeview` installed:
 
 | key | does |
 | --- | --- |
 | `:tree` / `:trees` | focus the tree and refresh it |
+| <kbd>h</kbd> / <kbd>j</kbd> / <kbd>k</kbd> / <kbd>l</kbd> | collapse/parent, select next, select previous, expand/child |
 
-That is the whole of it, and it is worth being precise about why. The `with`
-entry on `treeview` registers **no keys** — it is two small files, and the only
-thing in them is an ex-command. The arrows and <kbd>Enter</kbd> you use inside the tree are
-`treeview`'s own bindings, and they work in vim mode for a structural reason
-rather than a plugin one: when the tree has focus, vim mode is not the thing
-handling your keystrokes, so the editor's keymap answers instead.
-
-That is also why <kbd>j</kbd> and <kbd>k</kbd> behave differently depending on
-where you are. In a document, vim mode claims them as motions. In the tree,
-vim mode is not looking, and the same stroke moves the selection. Nothing
-decides this at load time; it falls out of which handler is live.
+The `with/treeview.lua` entry registers these four keys only while the
+`treeview` partner is loaded. It delegates to the same focused tree commands as
+the arrow keys. In a document, Vim retains its normal motions; in the tree, the
+optional integration claims the keys after Vim has no document view to move.
+Unloading either package removes the registrations.
 
 ## Config
 
