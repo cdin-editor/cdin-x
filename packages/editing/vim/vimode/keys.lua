@@ -280,7 +280,11 @@ local function handle_shifted(view, char, count)
   -- instead of deleting to the end of the line.
 
   if char == "G" then
-    pending = { kind = "g", t = system.get_time() }
+    -- Uppercase G is complete; it is not the start of a two-key g sequence.
+    local spec = motions.normal["G"]
+    local target_line, target_col = motions.resolve(
+      spec, doc, line, col, count, { find = remembered })
+    if target_line then doc:set_selection(target_line, target_col) end
     return true
   elseif char == "I" then
     doc:set_selection(line, text.first_nonblank(doc, line))
@@ -366,7 +370,12 @@ local function handle_command(view, char, count)
   local times = count > 0 and count or 1
   local ok = false
 
-  if char == "i" then
+  if char == "g" then
+    -- g starts a two-key sequence: gg, g_, gu/gU/g~, or a registered g-map.
+    -- Uppercase G is a complete motion and is handled by handle_shifted().
+    pending = { kind = "g", pre = count, t = system.get_time() }
+    ok = true
+  elseif char == "i" then
     mode.set(view, mode.INSERT)
     ok = true
   elseif char == "a" then
@@ -609,7 +618,7 @@ local function resolve_pending(view, char)
 
   if kind == "g" then
     local line, col = cursor(doc)
-    local count = tonumber(count_buf) or 0
+    local count = combine(pending.pre, tonumber(count_buf))
     pending, count_buf = nil, ""
 
     -- `gu`, `gU` and `g~` are operators: they want a motion or an object next,
@@ -634,12 +643,15 @@ local function resolve_pending(view, char)
 
   if kind == "operator_g" then
     local line, col, op = pending.line, pending.col, pending.op
+    local count = combine(pending.pre, tonumber(pending.op_count))
     pending, count_buf = nil, ""
     local spec = motions.prefixed[char]
     if not spec then return true end
-    local span = motions.span_for(spec, doc, line, col, pending.pre or 0, nil)
+    local span = motions.span_for(spec, doc, line, col, count, nil)
     if not span or text.is_empty(doc, span) then return true end
-    return change(view, op, { span = span, kind = "motion", key = "g" .. char, count = 0 })
+    return change(view, op, {
+      span = span, kind = "motion", key = "g" .. char, count = count,
+    })
   end
 
   if kind == "object" then
