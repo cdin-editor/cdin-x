@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 Versioning follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Add focus-scoped `h/j/k/l` navigation to the Treeview: `h/l` collapse or expand,
+  and `j/k` move between items. Document-focused Vim keeps its normal motions.
+- Add editor-free regression tests for Vim `gg`, immediate `G`, counted motions,
+  `dgg`/`dG`, and Treeview focus-scoped navigation/teardown.
+
+### Fixed
+
+- Correct the Vim key reader's inverted `g`/`G` handling: lowercase `g` now
+  arms the two-key prefix, while uppercase `G` immediately moves to the last
+  line (or the counted line).
+- Preserve counts through `gg` and operator-prefixed `dgg`; capture the
+  pending operator state before clearing it.
+
+---
+
 ---
 
 ## [0.3.0] - 2026-11-10
