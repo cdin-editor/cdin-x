@@ -29,7 +29,7 @@ not `menus` and `plugin-manager` as keys of their own.
 | `workspace` | <kbd>Ctrl</kbd>+<kbd>W</kbd> and <kbd>Tab</kbd>, `:split` and friends |
 | `workspace` | <kbd>g</kbd><kbd>t</kbd>, <kbd>g</kbd><kbd>T</kbd>, `:tabnew` and friends |
 | `search` | <kbd>/</kbd> <kbd>n</kbd> <kbd>N</kbd> <kbd>*</kbd> |
-| `treeview` | `:tree`, `:trees` |
+| `treeview` | `:tree`, `:trees`, and <kbd>h</kbd>/<kbd>j</kbd>/<kbd>k</kbd>/<kbd>l</kbd> navigation while the tree is focused |
 | `git` | git commands, and the Git section in the menu |
 | `menu` | <kbd>M</kbd> — the extension manager |
 
@@ -120,10 +120,11 @@ refused. Now the keys always go up and the menu section is a `pcall`.
 state), and adds the **Tree** menu section — focus, refresh, toggle hidden, reveal
 — at order 20, ahead of everything else.
 
-It registers no vim keys at all. The arrows and <kbd>Enter</kbd> you use inside the
-tree belong to [`treeview`](treeview.md), and they work in vim mode for a
-structural reason: when the tree has focus, vim mode is not the thing handling your
-keystrokes. Nothing here decides that; it falls out of which handler is live.
+It also registers <kbd>h</kbd>/<kbd>j</kbd>/<kbd>k</kbd>/<kbd>l</kbd> only while the
+treeview partner is loaded. The handlers delegate to treeview's existing focused
+commands, so normal document motions remain Vim-owned and the bindings are
+removed when either package leaves. The arrows and <kbd>Enter</kbd> remain
+treeview's own keymap.
 
 ### on `git`
 
