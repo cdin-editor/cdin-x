@@ -58,6 +58,7 @@ end
 local M = {}
 
 local commands = nil
+local keymap = nil
 local menu = nil
 local cwd_subscribed = false
 
@@ -68,7 +69,9 @@ function M.enable()
   enabled = true
 
   commands = require "vim.with.treeview.commands"
+  keymap = require "vim.with.treeview.keymap"
   commands.register()
+  keymap.register()
   registry.on("cwd_changed", on_cwd_changed)
   cwd_subscribed = true
 
@@ -104,6 +107,7 @@ function M.disable()
     menu = nil
   end
   if cwd_subscribed then registry.off("cwd_changed", on_cwd_changed); cwd_subscribed = false end
+  if keymap then keymap.unregister(); keymap = nil end
   if commands then commands.unregister(); commands = nil end
 end
 
