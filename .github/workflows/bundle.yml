@@ -74,6 +74,11 @@ jobs:
           lua5.4 scripts/plugin-list.lua > /dev/null
           echo "✓ catalog walks cleanly"
 
+      - name: Test Vim sequences and focused tree navigation
+        run: |
+          lua5.4 scripts/test-input-keys.lua
+          echo "✓ Vim and tree navigation regressions passed"
+
       - name: Bundle (first pass)
         run: |
           python3 scripts/bundle.py --out "$RUNNER_TEMP/bundle-1" --bundle standard
