@@ -244,15 +244,19 @@ equal(focused.guard(), false, "tree commands decline outside tree")
 core.active_view = tree_view
 equal(focused.guard(), true, "tree commands accept focused tree")
 focused.map["treeview:select-next"]()
+equal(calls.move, 1, "tree j command")
 focused.map["treeview:select-previous"]()
+equal(calls.move, -1, "tree k command")
 focused.map["treeview:collapse-or-parent"]()
 focused.map["treeview:expand-or-child"]()
-equal(calls.move, -1, "tree k command")
 equal(calls.h, true, "tree h command")
 equal(calls.l, true, "tree l command")
+tree_view.visible = false
+equal(focused.guard(), false, "tree commands decline hidden tree")
 
 tree_commands.unregister()
 tree_keymap.unregister()
+equal(#keymap.removed, 2, "tree keymap unregister")
 
 print("input-key regression tests passed: gg, G, counts, dgg, dG and focused tree hjkl")
 return true
