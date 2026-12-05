@@ -8,6 +8,7 @@
 #   make uninstall  remove them again
 #   make bundle     produce one bundle for a cdin build (needs BUNDLE and DEST)
 #   make validate   structural checks over the catalog
+#   make test-input-keys   regression tests for Vim and tree navigation
 #   make check      one package against the rules (needs PKG)
 #   make index      regenerate registry/generated/catalog.lua
 #   make list       print the catalog
@@ -75,7 +76,7 @@ endif
 # path was given, so the two can never disagree.
 SITE_ARG = $(if $(SITE),--site "$(SITE)",$(if $(SITE_NAME),--site-name "$(SITE_NAME)",))
 
-.PHONY: install link uninstall bundle validate check index list doctor recipe help
+.PHONY: install link uninstall bundle validate test-input-keys check index list doctor recipe help
 
 # Unquoted echo arguments, no quoting of any kind.
 #
@@ -99,6 +100,7 @@ help:
 	@echo   link      symlink the same three, for development
 	@echo   bundle    BUNDLE=standard DEST=dir  - one bundle for a cdin build
 	@echo   validate  structural checks over the catalog
+	@echo   test-input-keys  Vim sequences and focused tree navigation
 	@echo   check     one package against the rules: make check PKG=packages/system/themes
 	@echo   index     regenerate registry/generated/catalog.lua
 	@echo   list      print the catalog
@@ -125,6 +127,10 @@ bundle:
 
 validate:
 	$(LUA) scripts/validate.lua
+
+# Editor-free behavior tests for modal sequences and the tree's focus-scoped keys.
+test-input-keys:
+	$(LUA) scripts/test-input-keys.lua
 
 # One package, against the same rules validate applies to the whole tree.
 # PKG is a path or a package name; several may be given, comma-separated.
