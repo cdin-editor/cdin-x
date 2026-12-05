@@ -27,7 +27,14 @@ local MAP = {
   ["ctrl+shift+r"]          = "treeview:refresh-key",
 }
 
+-- These four Vim motions fall through to the tree only while it is focused:
+-- the Vim key reader handles them for an active document, and the command
+-- registry's when_focused guard declines them in every other view.
 local SHARED = {
+  ["h"]            = "treeview:collapse-or-parent",
+  ["j"]            = "treeview:select-next",
+  ["k"]            = "treeview:select-previous",
+  ["l"]            = "treeview:expand-or-child",
   ["up"]           = "treeview:select-previous",
   ["down"]         = "treeview:select-next",
   ["return"]       = "treeview:open-cursor-item",
